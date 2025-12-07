@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出勤簿管理システム</title>
+    <style>
+        /* 画面いっぱいにiframeを表示するスタイル */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* 余計なスクロールバーを消す */
+            background-color: #f0f0f0;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="gasFrame" title="Attendance System"></iframe>
+
+    <script>
+        // 1. あなたのGASウェブアプリのURL
+        const GAS_BASE_URL = "https://script.google.com/macros/s/AKfycbyJevFN6_lnEvHJpQxNarzGGwOTZpO8arliWc1FWw6AUyR_lY_CS8hq4-4kSER1nCsD/exec";
+
+        // 2. 現在のページ（GitHub Pages）のURLパラメータを取得
+        // 例: https://user.github.io/repo/?page=instance -> "?page=instance" を取得
+        const queryParams = window.location.search;
+
+        // 3. iframeのsrcに結合してセット
+        const iframe = document.getElementById("gasFrame");
+        iframe.src = GAS_BASE_URL + queryParams;
+
+        // (オプション) コンソールで確認用
+        console.log("Loading GAS with params:", queryParams);
+    </script>
+</body>
+</html>
